@@ -7,7 +7,15 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 app=Flask(__name__)
 
+SECRET_KEY="CReA_7f9d2a6b8e4c1f0a93d5b7e2c8a6410f6d3b9e5a2c7f8140"
+
 app.secret_key = os.environ.get("SECRET_KEY")
+
+
+# app.config["SECRET_KEY"] = os.environ.get(
+#     "SECRET_KEY",
+#     "CReA_7f9d2a6b8e4c1f0a93d5b7e2c8a6410f6d3b9e5a2c7f8140"
+# )
 
 if not app.secret_key:
     raise RuntimeError("SECRET_KEY environment variable is not configured.")
@@ -22,6 +30,10 @@ def get_db_connection():
 @app.route("/")
 def home():
     return render_template("login.html")
+
+@app.route("/index")
+def index():
+    return render_template("index.html")
 
 
 
