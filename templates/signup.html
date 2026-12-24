@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CReA | Sign Up</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <!-- ANIMATED BACKGROUND -->
+    <div class="live-background">
+        <canvas id="loginBackground"></canvas>
+        <div class="background-glow glow-one"></div>
+        <div class="background-glow glow-two"></div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="login-wrapper">
+
+        <!-- LEFT BRAND PANEL -->
+        <div class="brand-panel">
+
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <div>
+                    <div class="logo-name">CReA</div>
+                    <div class="logo-subtitle">CRIME RECORD ANALYSIS</div>
+                </div>
+            </div>
+
+            <div class="brand-message">
+                <span class="tag">DATA INTELLIGENCE PLATFORM</span>
+
+                <h1>
+                    Understand Crime.
+                    <br>
+                    Discover Patterns.
+                </h1>
+
+                <p>
+                    Transform crime records into meaningful insights.
+                    Explore patterns, analyse trends, and understand
+                    the data behind crime.
+                </p>
+            </div>
+
+            <div class="brand-footer">
+                <span class="status-dot"></span>
+                CReA ANALYTICS PLATFORM
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIGNUP PANEL -->
+        <div class="form-panel">
+
+            <div class="form-heading">
+
+                <span class="welcome">GET STARTED</span>
+
+                <h2>Create your account</h2>
+
+                <p>
+                    Join CReA and start exploring crime data insights.
+                </p>
+
+            </div>
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <!-- SUCCESS MESSAGE -->
+            {% if success %}
+            <div class="success-message">
+                {{ success }}
+            </div>
+            {% endif %}
+
+            <!-- SIGNUP FORM -->
+            <form action="{{ url_for('signup') }}" method="POST" class="login-form" id="signupForm">
+
+                <div class="form-group">
+
+                    <label for="username">USERNAME</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        minlength="3"
+                        maxlength="20"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">EMAIL ADDRESS</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">PASSWORD</label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="password-input"
+                            placeholder="Create a password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                    <small class="field-hint">
+                        Password must contain at least 8 characters.
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirm_password">CONFIRM PASSWORD</label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            class="password-input"
+                            placeholder="Re-enter your password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirm_password"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="login-button" id="signupButton">
+                    CREATE ACCOUNT <span>→</span>
+                </button>
+
+            </form>
+
+            <!-- LOGIN LINK -->
+            <div class="signup-link">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Sign in</a>
+            </div>
+
+            <div class="security-note">
+                <span>◆</span>
+                Your account information is securely protected.
+            </div>
+
+            <div class="bottom-text">
+                CReA · CRIME RECORD ANALYSIS
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

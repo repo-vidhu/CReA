@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CReA | Crime Record Analysis</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="static/style.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <h2>C<span>Re</span>A</h2>
+        <p>CRIME RECORD ANALYSIS</p>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+        <span class="nav-icon">▦</span>
+        <span class="nav-text">Dashboard</span>
+    </div>
+
+    <div class="nav-item" onclick="showPage('analysis',this)">
+        <span class="nav-icon">◉</span>
+        <span class="nav-text">Crime Analysis</span>
+    </div>
+
+    <div class="nav-item" onclick="showPage('geography',this)">
+        <span class="nav-icon">⌖</span>
+        <span class="nav-text">Geographical Analysis</span>
+    </div>
+
+    <div class="nav-item" onclick="showPage('records',this)">
+        <span class="nav-icon">▤</span>
+        <span class="nav-text">Crime Records</span>
+    </div>
+
+    <div class="nav-item" onclick="showPage('reports',this)">
+        <span class="nav-icon">▧</span>
+        <span class="nav-text">Latest Reports</span>
+    </div>
+
+    <div class="menu-label" style="margin-top:35px">SYSTEM</div>
+
+    <div class="nav-item" onclick="location.reload()">
+        <span class="nav-icon">↻</span>
+        <span class="nav-text">Refresh Data</span>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h1 id="page-title">Crime Intelligence Dashboard</h1>
+        <p>Crime data monitoring and analytical intelligence platform</p>
+    </div>
+
+    <div class="system-status">
+        ● SYSTEM ONLINE
+    </div>
+</header>
+
+
+<!-- ================================== -->
+<!-- DASHBOARD PAGE -->
+<!-- ================================== -->
+
+<section class="page active" id="dashboard">
+
+    <h3 class="section-title">Overview</h3>
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <p>Total Crime Records</p>
+                <span class="kpi-icon">▤</span>
+            </div>
+            <h2 id="total">--</h2>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <p>Solved Cases</p>
+                <span class="kpi-icon">✓</span>
+            </div>
+            <h2 id="solved">--</h2>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <p>Pending Cases</p>
+                <span class="kpi-icon">◷</span>
+            </div>
+            <h2 id="pending">--</h2>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <p>Resolution Rate</p>
+                <span class="kpi-icon">↗</span>
+            </div>
+            <h2 id="resolution">--%</h2>
+        </div>
+
+    </div>
+
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <h3>Crime Distribution by Category</h3>
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Year-wise Crime Trends</h3>
+            <div class="chart-container">
+                <canvas id="yearChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Case Severity Distribution</h3>
+            <div class="chart-container">
+                <canvas id="severityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Monthly Crime Distribution</h3>
+            <div class="chart-container">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="table-card">
+
+        <div class="table-header">
+            <h3>Recent Crime Records</h3>
+            <button onclick="showPage('records',document.querySelectorAll('.nav-item')[4])">
+                View All
+            </button>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Case ID</th>
+                        <th>Crime Type</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recent-table"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================== -->
+<!-- CRIME ANALYSIS PAGE -->
+<!-- ================================== -->
+
+<section class="page" id="analysis">
+
+    <h3 class="section-title">Crime Pattern Analysis</h3>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <h3>Crime Categories</h3>
+            <div class="chart-container">
+                <canvas id="analysisCategory"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Monthly Crime Patterns</h3>
+            <div class="chart-container">
+                <canvas id="analysisMonthly"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Yearly Crime Trends</h3>
+            <div class="chart-container">
+                <canvas id="analysisYearly"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Case Severity</h3>
+            <div class="chart-container">
+                <canvas id="analysisSeverity"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================== -->
+<!-- GEOGRAPHICAL ANALYSIS -->
+<!-- ================================== -->
+
+<section class="page" id="geography">
+
+    <h3 class="section-title">Geographical Crime Distribution</h3>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <h3>State-wise Crime Records</h3>
+            <div class="chart-container">
+                <canvas id="stateChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>State-wise Crime Comparison</h3>
+            <div class="chart-container">
+                <canvas id="stateBarChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================== -->
+<!-- CRIME RECORDS -->
+<!-- ================================== -->
+
+<section class="page" id="records">
+
+    <h3 class="section-title">Crime Records Database</h3>
+
+    <div class="filters">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search case, district..."
+        >
+
+        <select id="filter-year">
+            <option value="">All Years</option>
+        </select>
+
+        <select id="filter-state">
+            <option value="">All States</option>
+        </select>
+
+        <select id="filter-category">
+            <option value="">All Categories</option>
+        </select>
+
+        <select id="filter-status">
+            <option value="">All Status</option>
+            <option value="Solved">Solved</option>
+            <option value="Pending">Pending</option>
+        </select>
+
+        <button onclick="loadRecords()">Apply Filters</button>
+        <button class="secondary" onclick="resetFilters()">Reset</button>
+
+    </div>
+
+    <div class="table-card">
+
+        <div class="table-header">
+            <h3>Crime Database</h3>
+            <span id="record-count" style="font-size:12px;color:#8290a3"></span>
+        </div>
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Case ID</th>
+                        <th>Crime Type</th>
+                        <th>State</th>
+                        <th>District</th>
+                        <th>Year</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="records-table"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================== -->
+<!-- REPORTS -->
+<!-- ================================== -->
+
+<section class="page" id="reports">
+
+    <h3 class="section-title">Latest Crime Reports</h3>
+
+    <div class="report-grid">
+
+        <div class="report-card">
+            <h3>Crime Overview</h3>
+            <p>
+                A summary of registered crime records, case status,
+                crime categories and overall resolution statistics.
+            </p>
+        </div>
+
+        <div class="report-card">
+            <h3>Crime Trends</h3>
+            <p>
+                Historical analysis of crime records to identify
+                temporal patterns and changes in recorded incidents.
+            </p>
+        </div>
+
+        <div class="report-card">
+            <h3>Geographical Distribution</h3>
+            <p>
+                Comparison of recorded crimes across different
+                states and districts.
+            </p>
+        </div>
+
+        <div class="report-card">
+            <h3>Case Resolution</h3>
+            <p>
+                Analysis of solved and pending cases to understand
+                case resolution patterns.
+            </p>
+        </div>
+
+        <div class="report-card">
+            <h3>Crime Severity</h3>
+            <p>
+                Distribution of recorded incidents based on
+                their assigned severity classifications.
+            </p>
+        </div>
+
+        <div class="report-card">
+            <h3>Data Information</h3>
+            <p>
+                Current dashboard is running on sample data.
+                Replace sample records with verified official data
+                before drawing real-world conclusions.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <span>CReA — Crime Record Analysis</span>
+    <span>Analytics & Intelligence Platform</span>
+</footer>
+
+</main>
+</div>
+
+
+<script>
+
+// ==========================================
+// PAGE NAVIGATION
+// ==========================================
+
+function showPage(page, element) {
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(n => {
+        n.classList.remove("active");
+    });
+
+    if (element) element.classList.add("active");
+
+    const titles = {
+        dashboard: "Crime Intelligence Dashboard",
+        analysis: "Crime Pattern Analysis",
+        geography: "Geographical Analysis",
+        records: "Crime Records Database",
+        reports: "Latest Crime Reports"
+    };
+
+    document.getElementById("page-title").textContent = titles[page];
+
+    if (page === "records") loadRecords();
+}
+
+
+// ==========================================
+// CHART CONFIGURATION
+// ==========================================
+
+const palette = [
+    "#326ca8",
+    "#50a58b",
+    "#e7a44a",
+    "#d66c73",
+    "#8876bb",
+    "#55a9bc"
+];
+
+const charts = {};
+
+function createChart(id, type, labels, values, options = {}) {
+
+    if (charts[id]) {
+        charts[id].destroy();
+    }
+
+    const canvas = document.getElementById(id);
+
+    if (!canvas) return;
+
+    charts[id] = new Chart(canvas, {
+
+        type: type,
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                label: "Crime Records",
+                data: values,
+                backgroundColor:
+                    type === "line"
+                    ? "rgba(50,108,168,0.12)"
+                    : palette,
+                borderColor:
+                    type === "line"
+                    ? "#326ca8"
+                    : "#ffffff",
+                borderWidth: type === "line" ? 2 : 1,
+                fill: type === "line",
+                tension: 0.35
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: type === "doughnut" || type === "pie",
+                    position: "bottom"
+                }
+            },
+
+            scales: type === "bar" || type === "line" ? {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            } : {},
+
+            ...options
+        }
+    });
+}
+
+
+// ==========================================
+// DASHBOARD DATA
+// ==========================================
+
+async function loadDashboard() {
+
+    try {
+
+        const response = await fetch("/api/dashboard");
+
+        if (!response.ok) throw new Error("Dashboard API failed");
+
+        const data = await response.json();
+
+        document.getElementById("total").textContent =
+            data.kpis.total.toLocaleString();
+
+        document.getElementById("solved").textContent =
+            data.kpis.solved.toLocaleString();
+
+        document.getElementById("pending").textContent =
+            data.kpis.pending.toLocaleString();
+
+        document.getElementById("resolution").textContent =
+            data.kpis.resolution_rate + "%";
+
+
+        const categoryLabels = data.categories.map(x => x.label);
+        const categoryValues = data.categories.map(x => x.value);
+
+        const yearLabels = data.yearly.map(x => x.label);
+        const yearValues = data.yearly.map(x => x.value);
+
+        const severityLabels = data.severity.map(x => x.label);
+        const severityValues = data.severity.map(x => x.value);
+
+        const monthNames = [
+            "Jan","Feb","Mar","Apr","May","Jun",
+            "Jul","Aug","Sep","Oct","Nov","Dec"
+        ];
+
+        const monthlyValues = Array(12).fill(0);
+
+        data.monthly.forEach(x => {
+            monthlyValues[Number(x.label) - 1] = x.value;
+        });
+
+
+        // DASHBOARD CHARTS
+
+        createChart("categoryChart", "doughnut",
+            categoryLabels, categoryValues);
+
+        createChart("yearChart", "line",
+            yearLabels, yearValues);
+
+        createChart("severityChart", "doughnut",
+            severityLabels, severityValues);
+
+        createChart("monthlyChart", "bar",
+            monthNames, monthlyValues);
+
+
+        // ANALYSIS CHARTS
+
+        createChart("analysisCategory", "pie",
+            categoryLabels, categoryValues);
+
+        createChart("analysisMonthly", "line",
+            monthNames, monthlyValues);
+
+        createChart("analysisYearly", "bar",
+            yearLabels, yearValues);
+
+        createChart("analysisSeverity", "bar",
+            severityLabels, severityValues);
+
+
+        // GEOGRAPHICAL CHARTS
+
+        const stateLabels = data.states.map(x => x.label);
+        const stateValues = data.states.map(x => x.value);
+
+        createChart("stateChart", "doughnut",
+            stateLabels, stateValues);
+
+        createChart("stateBarChart", "bar",
+            stateLabels, stateValues, {
+                indexAxis: "y"
+            });
+
+
+        // RECENT RECORDS
+
+        document.getElementById("recent-table").innerHTML =
+            data.recent.map(r => `
+                <tr>
+                    <td>${escapeHTML(r.case_number)}</td>
+                    <td>${escapeHTML(r.crime_type)}</td>
+                    <td>${escapeHTML(r.district)}, ${escapeHTML(r.state)}</td>
+                    <td>${escapeHTML(r.date)}</td>
+                    <td>
+                        <span class="status ${r.status === "Solved" ? "solved" : "pending"}">
+                            ${escapeHTML(r.status)}
+                        </span>
+                    </td>
+                </tr>
+            `).join("");
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Unable to load dashboard data. Check Flask server.");
+
+    }
+}
+
+
+// ==========================================
+// FILTER OPTIONS
+// ==========================================
+
+async function loadFilters() {
+
+    const response = await fetch("/api/filters");
+    const data = await response.json();
+
+    const fillSelect = (id, values) => {
+
+        const select = document.getElementById(id);
+
+        values.forEach(value => {
+
+            const option = document.createElement("option");
+
+            option.value = value;
+            option.textContent = value;
+
+            select.appendChild(option);
+        });
+    };
+
+    fillSelect("filter-year", data.years);
+    fillSelect("filter-state", data.states);
+    fillSelect("filter-category", data.categories);
+}
+
+
+// ==========================================
+// CRIME RECORDS
+// ==========================================
+
+async function loadRecords() {
+
+    const params = new URLSearchParams({
+
+        search: document.getElementById("search").value,
+        year: document.getElementById("filter-year").value,
+        state: document.getElementById("filter-state").value,
+        crime_type: document.getElementById("filter-category").value,
+        status: document.getElementById("filter-status").value
+
+    });
+
+    const response = await fetch("/api/crimes?" + params);
+
+    const records = await response.json();
+
+    document.getElementById("record-count").textContent =
+        records.length + " records found";
+
+    document.getElementById("records-table").innerHTML =
+        records.map(r => `
+
+            <tr>
+                <td>${escapeHTML(r.case_number)}</td>
+                <td>${escapeHTML(r.crime_type)}</td>
+                <td>${escapeHTML(r.state)}</td>
+                <td>${escapeHTML(r.district)}</td>
+                <td>${r.year}</td>
+                <td>${escapeHTML(r.severity)}</td>
+                <td>
+                    <span class="status ${r.status === "Solved" ? "solved" : "pending"}">
+                        ${escapeHTML(r.status)}
+                    </span>
+                </td>
+                <td>${escapeHTML(r.date)}</td>
+            </tr>
+
+        `).join("");
+
+}
+
+
+// ==========================================
+// RESET FILTERS
+// ==========================================
+
+function resetFilters() {
+
+    document.getElementById("search").value = "";
+    document.getElementById("filter-year").value = "";
+    document.getElementById("filter-state").value = "";
+    document.getElementById("filter-category").value = "";
+    document.getElementById("filter-status").value = "";
+
+    loadRecords();
+}
+
+
+// ==========================================
+// SAFE HTML OUTPUT
+// ==========================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+
+}
+
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    await loadDashboard();
+    await loadFilters();
+
+    // Search while typing
+    document.getElementById("search").addEventListener(
+        "input", loadRecords
+    );
+
+});
+
+</script>
+
+</body>
+</html>
