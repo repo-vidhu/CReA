@@ -5,9 +5,12 @@
 
 :root {
     --bg: #ffffff;
-    --sidebar: #101c2c;
-    --sidebar-hover: #20354c;
-    --primary: #2463a6;
+    --sidebar: #126B43; 
+    /* #126B43, */
+        /* #168653,
+        #239D68 */
+    --sidebar-hover: #239D68;
+    --primary: #168653;
     --text: #26364a;
     --muted: #8290a3;
     --border: #e5eaf0;
@@ -64,7 +67,7 @@ body {
 }
 
 .brand span {
-    color: #5ea6e8;
+    color: #58db9e;
 }
 
 .brand p {
